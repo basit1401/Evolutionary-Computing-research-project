@@ -1,0 +1,8 @@
+[
+  {
+    "run_id": "function_minimization_seed42",
+    "seed": 42,
+    "status": "ok",
+    "checkpoints_logged": 2
+  }
+]
