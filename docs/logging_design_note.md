@@ -1,6 +1,6 @@
 # Logging Design Note
 
-Main idea: log everything we need per generation to track convergence, stagnation, diversity loss, and failed runs—without touching OpenEvolve's actual source code.
+Main idea: logging everything we need per generation to track convergence, stagnation, diversity loss, and failed runs.
 
 ## 1. How it works (read-only)
 
@@ -31,5 +31,5 @@ Each run writes to its own folder, and we keep a copy of the exact `config.yaml`
 
 ## 3. Edge cases & notes
 
-- **Crashed / incomplete runs:** Don't delete them. We still log failed runs so our reported failure rate is accurate.
+- **Crashed / incomplete runs:** We still log failed runs so our reported failure rate is accurate.
 - **Reproducibility:** We save the seed and model name in the header of every summary file. Worth noting that some OpenAI-compatible endpoints (like Google AI Studio) ignore the `seed` parameter server-side, so we note Groq/endpoint behavior alongside each run.
