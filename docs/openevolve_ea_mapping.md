@@ -1,7 +1,5 @@
 # OpenEvolve mapped to EA terms (and how it differs from AlphaEvolve)
 
-Quick notes from going through the OpenEvolve codebase while setting up Submission 1. It's an open-source implementation inspired by the AlphaEvolve paper (arXiv:2506.13131), so the core idea is the same, though a lot of the engineering is stripped down to run locally.
-
 ## How OpenEvolve maps to standard EA concepts
 
 - **Individual / Candidate:** A Python program (the code inside the `# EVOLVE-BLOCK-START`).
