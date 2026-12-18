@@ -12,7 +12,7 @@
 ## Code vs. the AlphaEvolve paper
 
 - **Models:** AlphaEvolve leans on a mix of Gemini models (a fast model for throughput, a bigger one for harder edits). Here we're just using an open/free OpenAI-compatible endpoint—Groq with `openai/gpt-oss-20b`. Because it's a reasoning model, it burns thinking tokens out of `max_tokens`, so a couple of early iterations in `circle_packing` got cut off at 4096 tokens and returned broken code.
-- **Scale & Parallelism:** The paper runs distributed evaluation at massive scale. On my laptop (and with free-tier rate limits), I had to keep `parallel_evaluations: 1` and `--workers 1`, running 10-iteration pilots just to verify the pipeline.
+- **Scale & Parallelism:** The paper runs distributed evaluation at massive scale. I kept `parallel_evaluations: 1` and `--workers 1`, running 10-iteration pilots just to verify the pipeline.
 - **Prompting / Control:** OpenEvolve exposes simple YAML configs (`config.yaml` or `config_phase_1.yaml`) and checkpoints everything cleanly to JSON/disk, which makes read-only logging (`evolog/`) pretty straightforward without touching their core loop.
 - **Problem Setup:** Built-in examples like `circle_packing` and `function_minimization` are self-contained and easy to run out of the box, which is why we used those two for the Submission 1 pilots instead of writing a custom problem from scratch.
 
