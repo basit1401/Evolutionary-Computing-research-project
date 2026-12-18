@@ -1,34 +1,35 @@
 # Logging Design Note
 
-**Goal:** Record every metric we need per generation to measure convergence, stagnation, diversity loss, and failed runs—without modifying OpenEvolve's source code.
+Main idea: log everything we need per generation to track convergence, stagnation, diversity loss, and failed runs—without touching OpenEvolve's actual source code.
 
-## 1. Strategy: External Read-Only Logging
+## 1. How it works (read-only)
 
-Rather than editing OpenEvolve's internals, our standalone package (`evolog/`) reads the files OpenEvolve already writes during a run:
-* **Checkpoints:** `openevolve_output/checkpoints/checkpoint_*/metadata.json` and `programs/*.json`
-* **Trace logs:** `evolution_trace.jsonl` (enabled via `evolution_trace.enabled: true` and `format: "jsonl"` in `config.yaml`)
-* **Failures log:** `*_failures.jsonl` (enabled via `include_failures: true`)
+Instead of hacking logging hooks into OpenEvolve itself, our standalone `evolog/` package just reads the files OpenEvolve already writes to disk:
+- Checkpoints: `openevolve_output/checkpoints/checkpoint_*/metadata.json` and `programs/*.json`
+- Trace logs: `evolution_trace.jsonl` (turned on with `evolution_trace.enabled: true` and `format: "jsonl"` in `config.yaml`)
+- Failure logs: `*_failures.jsonl` (turned on with `include_failures: true`)
 
-Every run gets its own output directory, and we save the exact `config.yaml`, random seed, and model name (`openai/gpt-oss-20b`) alongside the logs.
+Each run writes to its own folder, and we keep a copy of the exact `config.yaml`, seed, and model name (`openai/gpt-oss-20b`) right next to the logs so we know what produced what.
 
-## 2. What Gets Logged Each Generation
+## 2. Metrics logged per generation
 
-| Field / Metric | Description | Where It Is Read From |
+| Field / Metric | What it is | Where we get it |
 | :--- | :--- | :--- |
-| `run_id`, `seed`, `model_name` | Identifies the run, RNG seed, and exact LLM used | `config.yaml` / CLI launcher |
-| `iteration` / `generation` | Current step number and island generation | `metadata.json` (`last_iteration`, `island_generations`) |
-| `best_score` | Highest `combined_score` found so far across all islands | `metadata.json` (`best_program_id`) + `programs/*.json` (`metrics.combined_score`) |
-| `mean_score`, `median_score`, `std_score` | Fitness spread across all valid programs in the current checkpoint | Computed from `programs/*.json` (`metrics.combined_score`) |
-| `island_best_scores` | Best score inside each separate island | `metadata.json` (`islands`) + `programs/*.json` |
-| `population_size` | Total number of programs currently stored | `len(programs)` in `metadata.json` / `programs/*.json` |
-| `map_elites_coverage` | Number of occupied cells in the MAP-Elites grid | `metadata.json` (`island_feature_maps`) |
-| `edit_distance_diversity` | Structural spread between programs (code diversity) | Computed over `code` in `programs/*.json` |
-| `num_failures`, `num_timeouts` | Count of crashed, invalid, or timed-out evaluations | `*_failures.jsonl` / `metrics.runs_successfully == 0` |
-| `stagnation_count` | Number of consecutive generations without a new `best_score` | Tracked by `evolog` across generations |
-| `prompt_tokens`, `completion_tokens` | LLM token usage per run / generation | `evolution_trace.jsonl` / run summary log |
-| `parent_id`, `child_id` | Lineage link to track which parent produced each child | `programs/*.json` (`parent_id`, `id`) |
-| `wall_time_sec` | Elapsed time for the generation / checkpoint | Timestamp delta in `evolution_trace.jsonl` / `programs/*.json` |
+| `run_id`, `seed`, `model_name` | Run ID, RNG seed, and exact model | `config.yaml` / CLI launcher |
+| `iteration` / `generation` | Current step and island generation | `metadata.json` (`last_iteration`, `island_generations`) |
+| `best_score` | Best `combined_score` so far across all islands | `metadata.json` (`best_program_id`) + `programs/*.json` (`metrics.combined_score`) |
+| `mean_score`, `median_score`, `std_score` | Score spread across valid programs in the checkpoint | Calculated from `programs/*.json` (`metrics.combined_score`) |
+| `island_best_scores` | Best score inside each island | `metadata.json` (`islands`) + `programs/*.json` |
+| `population_size` | How many programs are currently stored | `len(programs)` in `metadata.json` / `programs/*.json` |
+| `map_elites_coverage` | Occupied cells in the MAP-Elites grid | `metadata.json` (`island_feature_maps`) |
+| `edit_distance_diversity` | How different the programs actually are structurally | Computed from `code` in `programs/*.json` |
+| `num_failures`, `num_timeouts` | Crashed, invalid, or timed-out evaluations | `*_failures.jsonl` / `metrics.runs_successfully == 0` |
+| `stagnation_count` | Generations in a row without beating `best_score` | Tracked by `evolog` across generations |
+| `prompt_tokens`, `completion_tokens` | Token usage per run / generation | `evolution_trace.jsonl` / run summary log |
+| `parent_id`, `child_id` | Which parent produced each child | `programs/*.json` (`parent_id`, `id`) |
+| `wall_time_sec` | Time taken for the generation / checkpoint | Timestamp diff in `evolution_trace.jsonl` / `programs/*.json` |
 
-## 3. Handling Edge Cases
-* **Crashes / Incomplete Runs:** Every failed or crashed run is still logged and never deleted, so we can report the true failure rate.
-* **Reproducibility:** We save the exact random seed and model identifier in the header of each log summary. (Note: OpenAI-compatible endpoints like Google AI Studio warn that the `seed` parameter is ignored server-side; Groq/model behavior is noted alongside every run.)
+## 3. Edge cases & notes
+
+- **Crashed / incomplete runs:** Don't delete them. We still log failed runs so our reported failure rate is accurate.
+- **Reproducibility:** We save the seed and model name in the header of every summary file. Worth noting that some OpenAI-compatible endpoints (like Google AI Studio) ignore the `seed` parameter server-side, so we note Groq/endpoint behavior alongside each run.
