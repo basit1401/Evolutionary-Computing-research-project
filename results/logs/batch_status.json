@@ -1,7 +1,13 @@
 [
   {
-    "run_id": "function_minimization_seed42",
-    "seed": 42,
+    "run_id": "circle_packing_seed43",
+    "seed": 43,
+    "status": "ok",
+    "checkpoints_logged": 3
+  },
+  {
+    "run_id": "circle_packing_seed44",
+    "seed": 44,
     "status": "ok",
     "checkpoints_logged": 2
   }
