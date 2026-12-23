@@ -1,3 +1,10 @@
 run_id,seed,model_name,checkpoint,iteration,population_size,best_score,mean_score,median_score,std_score,map_elites_coverage,num_failed_programs,num_trace_failures,best_so_far,stagnation_count
-function_minimization_seed42,42,openai/gpt-oss-20b,checkpoint_5,5,6,1.4995403901140427,1.161209,1.376704,0.532257,6,1,0,1.4995403901140427,0
-function_minimization_seed42,42,openai/gpt-oss-20b,checkpoint_10,10,7,1.4995403901140427,1.209542,1.492239,0.506796,6,1,0,1.4995403901140427,1
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_5,5,6,1.4995403901140427,1.161209,1.376704,0.532257,6,1,0,1.4995403901140427,0
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_10,10,7,1.4995403901140427,1.209542,1.492239,0.506796,6,1,0,1.4995403901140427,1
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_40,40,8,1.4995403901140427,1.05835,1.376704,0.620284,7,2,0,1.4995403901140427,2
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_45,45,13,1.4995403901140427,1.226154,1.499535,0.530906,12,2,0,1.4995403901140427,3
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_50,50,17,1.4995419332488762,1.280266,1.499363,0.475162,16,2,0,1.4995419332488762,0
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_55,55,21,1.4995419332488762,1.248429,1.492239,0.515526,20,3,0,1.4995419332488762,1
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_60,60,25,1.4995419332488762,1.1943,1.475998,0.535823,22,3,0,1.4995419332488762,2
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_65,65,28,1.4995433400156584,1.253227,1.477521,0.490643,24,3,0,1.4995433400156584,0
+function_minimization_seed42,42,openai/gpt-oss-120b,checkpoint_70,70,33,1.4995433400156584,1.238051,1.479044,0.50709,28,4,0,1.4995433400156584,1

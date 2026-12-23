@@ -1,0 +1,2 @@
+run_id,seed,model_name,checkpoint,iteration,population_size,best_score,mean_score,median_score,std_score,map_elites_coverage,num_failed_programs,num_trace_failures,best_so_far,stagnation_count
+function_minimization_seed44,44,openai/gpt-oss-120b,checkpoint_5,5,5,1.469975794886749,1.218362,1.440014,0.371031,5,0,0,1.469975794886749,0
