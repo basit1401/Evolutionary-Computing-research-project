@@ -33,7 +33,7 @@ The stagnation generation $g^*$ is the earliest logged checkpoint where $f(B) - 
 ## 4. Reporting Failed & Truncated Runs
 Every run we launch gets reported—including non-zero exits (like `failed_rc_1`), HTTP `413`/`429` truncations, timeouts, and invalid-code mutations (`num_failed_programs`). No run is silently dropped or replaced.
 
-## 5. Statistical Analysis Plan (Warda's Scripts, $\alpha = 0.05$)
+## 5. Statistical Analysis Plan ($\alpha = 0.05$)
 * **Pairwise comparisons (Ablation A / B ON vs. OFF):** Two-sided Wilcoxon signed-rank test (paired by seed), or Mann–Whitney U if pairing is broken.
 * **Multi-method comparisons:** Friedman test with Nemenyi post-hoc test.
 * **Multiple-testing correction:** Holm–Bonferroni correction within each family of tests.
