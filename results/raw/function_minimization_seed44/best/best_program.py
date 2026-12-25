@@ -6,60 +6,82 @@ import numpy as np
 def search_algorithm(iterations=2000, bounds=(-5, 5)):
     """
     Simulated‑annealing search that can escape local minima.
-    The algorithm starts from a random point and then proposes
-    neighbour moves.  Worse moves are accepted with a probability
-    that decreases with the temperature, allowing the search to
-    explore the landscape before converging.
+    The algorithm starts from a random point and iteratively proposes
+    small perturbations.  Worse solutions are occasionally accepted
+    depending on a decreasing temperature schedule, allowing the
+    search to explore the landscape more thoroughly.
 
     Args:
-        iterations: Number of iterations (more than the simple random search)
-        bounds: Tuple (min, max) defining the search domain.
+        iterations: Number of iterations to run (default 2000)
+        bounds: Tuple (min, max) defining the search space
 
     Returns:
         Tuple of (best_x, best_y, best_value)
     """
     # ----- initialise -----
-    # start from a random point
-    cur_x = np.random.uniform(bounds[0], bounds[1])
-    cur_y = np.random.uniform(bounds[0], bounds[1])
-    cur_val = evaluate_function(cur_x, cur_y)
+    # start from a random point inside the bounds
+    best_x = np.random.uniform(bounds[0], bounds[1])
+    best_y = np.random.uniform(bounds[0], bounds[1])
+    best_value = evaluate_function(best_x, best_y)
 
-    best_x, best_y, best_value = cur_x, cur_y, cur_val
+    # current state (will move around)
+    cur_x, cur_y = best_x, best_y
+    cur_value = best_value
 
-    # temperature schedule (linear cooling)
-    T_start = 1.0
-    T_end   = 0.001
+    # temperature schedule (exponential decay with a safe lower bound)
+    T0 = 1.0               # initial temperature
+    Tf = 1e-3              # final temperature (minimum temperature)
+    # Use a slower exponential decay so the temperature stays higher longer.
+    # This mirrors the schedule that gave the best‑performing program.
+    decay = 0.9995
+
+    # start with a larger step scale and shrink it together with temperature
+    step_scale0 = 1.5      # initial step size (allows global jumps)
+    step_scale_min = 0.05 # final step size (fine‑grained search)
+
+    T = T0
+
+    # ----- early‑stop bookkeeping -----
+    no_improve_cnt = 0
+    patience = int(iterations * 0.03)   # stop if no improvement for ~3 % of the run
 
     for i in range(iterations):
-        # linearly decreasing temperature
-        T = T_start + (T_end - T_start) * (i / iterations)
+        # ----- adapt step size according to temperature -----
+        # linearly interpolate between the initial and minimum step scale
+        step_scale = step_scale_min + (step_scale0 - step_scale_min) * (T - Tf) / (T0 - Tf)
 
-        # ----- propose a neighbour -----
-        # small Gaussian step around current point
-        step_scale = (bounds[1] - bounds[0]) * 0.05   # 5 % of the range
-        x = cur_x + np.random.normal(scale=step_scale)
-        y = cur_y + np.random.normal(scale=step_scale)
+        # ----- propose a new point -----
+        # Gaussian step centred at the current point
+        x = np.random.normal(cur_x, step_scale)
+        y = np.random.normal(cur_y, step_scale)
+
+        # ----- occasional random restart (every ~10% of iterations) -----
+        if np.random.rand() < 0.1 / iterations:   # roughly one restart per 10% of the run
+            xr = np.random.uniform(bounds[0], bounds[1])
+            yr = np.random.uniform(bounds[0], bounds[1])
+            vr = evaluate_function(xr, yr)
+            # accept the restart only if it improves the current state
+            if vr < cur_value or np.random.rand() < np.exp(-(vr - cur_value) / max(T, 1e-12)):
+                x, y, cur_value = xr, yr, vr
 
         # enforce bounds
         x = np.clip(x, bounds[0], bounds[1])
         y = np.clip(y, bounds[0], bounds[1])
 
-        val = evaluate_function(x, y)
+        value = evaluate_function(x, y)
 
         # ----- acceptance test -----
-        # always accept improvement
-        if val < cur_val:
-            accept = True
-        else:
-            # accept worse solution with probability exp(-(Δ)/T)
-            delta = val - cur_val
-            accept = np.random.rand() < np.exp(-delta / max(T, 1e-12))
+        delta = value - cur_value
+        if delta < 0 or np.random.rand() < np.exp(-delta / max(T, 1e-12)):
+            # accept the new state
+            cur_x, cur_y, cur_value = x, y, value
 
-        if accept:
-            cur_x, cur_y, cur_val = x, y, val
-            # update global best
-            if cur_val < best_value:
-                best_x, best_y, best_value = cur_x, cur_y, cur_val
+            # keep track of the best ever seen
+            if cur_value < best_value:
+                best_x, best_y, best_value = cur_x, cur_y, cur_value
+
+        # ----- cool down -----
+        T = max(T * decay, Tf)   # keep temperature above Tf
 
     return best_x, best_y, best_value
 

@@ -1,0 +1,84 @@
+# EVOLVE-BLOCK-START
+"""Function minimization example"""
+import numpy as np
+
+
+def search_algorithm(iterations=800, bounds=(-5, 5)):
+    """
+    A simple random search algorithm that often gets stuck in local minima.
+
+    Args:
+        iterations: Number of iterations to run
+        bounds: Bounds for the search space (min, max)
+
+    Returns:
+        Tuple of (best_x, best_y, best_value)
+    """
+    # Initialize with a random point
+    best_x = np.random.uniform(bounds[0], bounds[1])
+    best_y = np.random.uniform(bounds[0], bounds[1])
+    best_value = evaluate_function(best_x, best_y)
+
+    # ----------- random exploration phase (vectorised) -----------
+    batch_size = 20                                 # points evaluated per NumPy call
+    patience = max(200, iterations // 5)            # stop after many non‑improving draws
+    no_improve = 0                                  # counts consecutive non‑improving draws
+
+    for start in range(0, iterations, batch_size):
+        cur_batch = min(batch_size, iterations - start)
+
+        # draw a whole batch at once
+        xs = np.random.uniform(bounds[0], bounds[1], size=cur_batch)
+        ys = np.random.uniform(bounds[0], bounds[1], size=cur_batch)
+
+        # evaluate the batch in one NumPy call (supports both scalars and arrays)
+        vals = evaluate_function(xs, ys)
+
+        # best point of this batch
+        batch_min_idx = np.argmin(vals)
+        batch_best_val = vals[batch_min_idx]
+        batch_best_x = xs[batch_min_idx]
+        batch_best_y = ys[batch_min_idx]
+
+        if batch_best_val < best_value:
+            best_value = batch_best_val
+            best_x, best_y = batch_best_x, batch_best_y
+            no_improve = 0          # reset on improvement
+        else:
+            no_improve += cur_batch
+
+        # early‑stop when we have gone ‘patience’ draws without improvement
+        if no_improve >= patience:
+            break
+
+    # ----------- cheap local refinement -----------
+    # Shrinking‑scale Gaussian perturbations (simple simulated‑annealing schedule)
+    step_scales = np.linspace(0.5, 0.05, 30)   # 30 steps, large → tiny
+    for scale in step_scales:
+        step = np.random.normal(scale=scale, size=2)
+        cand_x = np.clip(best_x + step[0], *bounds)
+        cand_y = np.clip(best_y + step[1], *bounds)
+        cand_val = evaluate_function(cand_x, cand_y)
+        if cand_val < best_value:
+            best_x, best_y, best_value = cand_x, cand_y, cand_val
+
+    return best_x, best_y, best_value
+
+
+# EVOLVE-BLOCK-END
+
+
+# This part remains fixed (not evolved)
+def evaluate_function(x, y):
+    """The complex function we're trying to minimize"""
+    return np.sin(x) * np.cos(y) + np.sin(x * y) + (x**2 + y**2) / 20
+
+
+def run_search():
+    x, y, value = search_algorithm()
+    return x, y, value
+
+
+if __name__ == "__main__":
+    x, y, value = run_search()
+    print(f"Found minimum at ({x}, {y}) with value {value}")
