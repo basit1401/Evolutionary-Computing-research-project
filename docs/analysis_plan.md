@@ -17,7 +17,7 @@
 1. **Main runs:** 30 runs per problem (`circle_packing`, `function_minimization`).
 2. **Ablation A (highest priority):** Islands ON vs. Islands OFF — 30 runs per side, both problems.
 3. **Ablation B:** MAP-Elites ON vs. MAP-Elites OFF — 30 runs per side, both problems.
-4. **Baselines (Warda):** 30 runs each for random sampling, best-of-N prompting, and classical heuristics (first-fit, best-fit, first-fit-decreasing; Packomania records for `circle_packing`).
+4. **Baselines:** 30 runs each for random sampling, best-of-N prompting, and classical heuristics (first-fit, best-fit, first-fit-decreasing; Packomania records for `circle_packing`).
 5. **Weak-model check:** 10 runs per problem.
 
 If time runs out, we drop the **weak-model check first**, then **Ablation B**. We will not drop the main runs, Ablation A, or the baselines, and we will not drop below 30 runs per condition.
