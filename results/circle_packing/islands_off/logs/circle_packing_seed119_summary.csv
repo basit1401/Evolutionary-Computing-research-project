@@ -1,0 +1,4 @@
+run_id,seed,model_name,checkpoint,iteration,population_size,best_score,mean_score,median_score,std_score,map_elites_coverage,num_failed_programs,num_trace_failures,best_so_far,stagnation_count
+circle_packing_seed119,119,openai/gpt-oss-20b,checkpoint_10,10,11,0.66730495801675,0.260378,0.0,0.303414,7,0,0,0.66730495801675,0
+circle_packing_seed119,119,openai/gpt-oss-20b,checkpoint_20,20,18,0.672675084926421,0.271462,0.0,0.315549,13,0,0,0.672675084926421,0
+circle_packing_seed119,119,openai/gpt-oss-20b,checkpoint_30,30,27,0.672675084926421,0.278949,0.0,0.319903,14,0,0,0.672675084926421,1

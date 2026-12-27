@@ -1,0 +1,16 @@
+{
+  "id": "ef4d7d3b-c6c2-4c82-a8a3-22a1a5be8d38",
+  "generation": 4,
+  "iteration": 30,
+  "timestamp": 1798381525.697179,
+  "parent_id": "c5259003-9cae-4a4e-b3e4-16dd5a874163",
+  "metrics": {
+    "validity": 1.0,
+    "sum_radii": 2.3999999999999995,
+    "target_ratio": 0.9108159392789372,
+    "combined_score": 0.9108159392789372,
+    "eval_time": 0.28040051460266113
+  },
+  "language": "python",
+  "saved_at": 1798381525.828178
+}
