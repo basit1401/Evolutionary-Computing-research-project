@@ -1,0 +1,54 @@
+# Configuration for function minimization example
+max_iterations: 45
+checkpoint_interval: 10
+
+# LLM configuration
+llm:
+  primary_model: "openai/gpt-oss-20b"
+  # primary_model: "gpt-5-mini"
+  # primary_model: "llama3.1-8b"
+  primary_model_weight: 0.8
+  secondary_model: "openai/gpt-oss-20b"
+  # secondary_model: "llama-4-scout-17b-16e-instruct"
+  # secondary_model: "gpt-5-nano"
+  secondary_model_weight: 0.2
+  api_base: "https://api.groq.com/openai/v1"
+  # api_base: "https://api.groq.com/openai/v1"
+  # api_base: "https://api.groq.com/openai/v1"
+  temperature: 0.7
+  max_tokens: 3500
+  reasoning_effort: low
+  timeout: 60
+
+models:
+  name: "openai/gpt-oss-20b"
+  weight: 1.0
+
+# Prompt configuration
+prompt:
+  num_top_programs: 1
+
+  num_diverse_programs: 1
+
+  include_artifacts: false
+
+# Database configuration
+database:
+  population_size: 50
+  archive_size: 20
+  num_islands: 1
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+
+  # embedding_model: "text-embedding-3-small"
+  similarity_threshold: 0.99
+
+# Evaluator configuration
+evaluator:
+  timeout: 60
+  cascade_thresholds: [1.3]
+  parallel_evaluations: 1
+
+# Evolution settings
+diff_based_evolution: true
+max_code_length: 20000
