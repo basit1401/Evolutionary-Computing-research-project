@@ -5,19 +5,18 @@ log_level: "INFO"
 diff_based_evolution: true
 # LLM configuration
 llm:
-  primary_model: "<WEAK_MODEL_ID>"
+  primary_model: "allam-2-7b"
   # primary_model: "llama3.1-8b"
   primary_model_weight: 0.8
-  secondary_model: "<WEAK_MODEL_ID>"
+  secondary_model: "allam-2-7b"
   # secondary_model: "llama-4-scout-17b-16e-instruct"
   secondary_model_weight: 0.2
   api_base: "https://api.groq.com/openai/v1"
   # api_base: "https://api.cerebras.ai/v1"
   temperature: 0.7
   top_p: 0.95
-  max_tokens: 4500
+  max_tokens: 1024
   timeout: 60
-  reasoning_effort: low
 
 # Prompt configuration
 prompt:
@@ -33,7 +32,7 @@ prompt:
     - Perfect symmetry may not yield the optimal packing due to edge effects
 
     Focus on designing an explicit constructor that places each circle in a specific position, rather than an iterative search algorithm.
-  num_top_programs: 3
+  num_top_programs: 1
   use_template_stochasticity: true
 
 # Database configuration

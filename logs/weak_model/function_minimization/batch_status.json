@@ -1,0 +1,56 @@
+[
+  {
+    "run_id": "function_minimization_seed102",
+    "seed": 102,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed103",
+    "seed": 103,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed104",
+    "seed": 104,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed105",
+    "seed": 105,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed106",
+    "seed": 106,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed107",
+    "seed": 107,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed108",
+    "seed": 108,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed109",
+    "seed": 109,
+    "status": "ok",
+    "checkpoints_logged": 2
+  },
+  {
+    "run_id": "function_minimization_seed110",
+    "seed": 110,
+    "status": "ok",
+    "checkpoints_logged": 2
+  }
+]
